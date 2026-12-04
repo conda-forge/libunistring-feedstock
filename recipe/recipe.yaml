@@ -27,7 +27,7 @@ requirements:
       then: libiconv
   run_exports:
     # https://abi-laboratory.pro/?view=timeline&l=libunistring
-    - ${{ pin_subpackage('libunistring', lower_bound='x.x', upper_bound='x') }}
+    - ${{ pin_subpackage('libunistring') }}
 
 tests:
   - package_contents:
