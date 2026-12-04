@@ -13,6 +13,17 @@ if [[ "${CONDA_BUILD_CROSS_COMPILATION}" != "1" ]]; then
   fi
   make check XFAIL_TESTS="${xfail}" || { cat tests/test-suite.log; exit 1; }
 fi
+
+# DIAGNOSTIC (temporary): which relocation type references pthread_create?
+if [[ "${target_platform}" == linux-* && "${CONDA_BUILD_CROSS_COMPILATION}" != "1" ]]; then
+  re=${READELF:-readelf}
+  for f in tests/test-thread-optim2 tests/.libs/test-thread-optim2 lib/.libs/libunistring.so; do
+    [[ -f "$f" ]] || continue
+    echo "=== DIAG: $f ==="
+    file "$f" 2>/dev/null || true
+    "$re" -rW "$f" | grep -E 'Relocation section|pthread_create|thrd_create' || true
+  done
+fi
 make install
 
 # delete static library
