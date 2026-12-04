@@ -5,7 +5,7 @@ context:
 
 package:
   name: libunistring
-  version: ${{ version }}
+  version: "${{ version }}"
 
 source:
   url: https://ftp.gnu.org/gnu/libunistring/libunistring-${{ version }}.tar.xz
