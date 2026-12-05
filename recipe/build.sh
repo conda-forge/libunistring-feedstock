@@ -2,11 +2,14 @@
 # Get an updated config.sub and config.guess
 cp $BUILD_PREFIX/share/gnuconfig/config.* ./build-aux
 
+if [[ "${target_platform}" == linux-* ]]; then
+  export ac_cv_func_dl_iterate_phdr=no
+fi
+
 ./configure --disable-dependency-tracking --disable-silent-rules --prefix=${PREFIX}
 make
-# The old 0.9.10 test suite has known failures on current macOS.
-if [[ "${CONDA_BUILD_CROSS_COMPILATION}" != "1" && "${target_platform}" != osx-* ]]; then
-  make check || true
+if [[ "${CONDA_BUILD_CROSS_COMPILATION}" != "1" ]]; then
+  make check || { cat tests/test-suite.log; exit 1; }
 fi
 make install
 

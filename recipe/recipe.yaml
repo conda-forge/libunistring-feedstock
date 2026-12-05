@@ -12,7 +12,7 @@ source:
   sha256: fe89007a8a414ae4790b816b86859e877d3ab135db3c37f06541ff7e85ac344b
 
 build:
-  number: 0
+  number: 1
   skip: win
 
 requirements:
@@ -23,8 +23,7 @@ requirements:
     - ${{ compiler('c') }}
     - make
   host:
-    - if: osx
-      then: libiconv
+    - libiconv
   run_exports:
     # https://abi-laboratory.pro/?view=timeline&l=libunistring
     - ${{ pin_subpackage('libunistring') }}
